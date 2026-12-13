@@ -69,6 +69,16 @@ packages/client/ui-sidebar/src/client/SidebarRoot.tsx      # Cyan 左上角标�
 
 画像数据仅存本地（`~/.dsh/health-agent/profile.db`），不上传。涉及疾病、用药、补充剂剂量，一律建议咨询医生。
 
+## 后期图景（端侧演进）
+
+远期目标：让 Cyan 在端侧设备（如手表）独立运行。
+
+- **基础**：`sdk-minimal` profile（dsh 的轻量组合包，不含 dsh-base），作为端侧最小运行时的参考起点。
+- **两个核心挑战**：
+  1. **常驻进程**——提醒依赖 host 进程常驻，关掉程序就不提醒；端侧需常驻服务。
+  2. **本地推理**——端侧算力受限，需小模型 / 量化，而非云端 API。
+- **路径**：先用 `sdk-minimal` 做轻量闭环验证 → 模型本地化（小模型/量化）→ 端侧常驻部署。
+
 ## License
 
 [MIT](LICENSE)（继承自 deepseek-harness）

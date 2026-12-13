@@ -94,6 +94,20 @@
   color: var(--dsw-alias-label-primary);
 }
 
+/* Cyan 健康管家：首页标识改为绿色圆点，隐藏鱼 */
+.fishHitbox .fish {
+  display: none;
+}
+
+.fishHitbox::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgb(74, 222, 128), rgb(22, 163, 74));
+}
+
 /* Hover swim: a slow continuous sway about the body center — the head
    (left) lifts as the whale rises, then settles back with a small
    counter-tilt, like treading water. Negative rotation = head up (the head
