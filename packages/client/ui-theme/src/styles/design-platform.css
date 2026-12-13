@@ -515,3 +515,40 @@ html[data-platform='darwin'] body[data-ds-dark-theme] {
   --dsw-specific-sidebar-wash-bottom: rgb(143 137 184 / 0.07);
   --dsw-specific-sidebar-wash-top: rgb(122 155 240 / 0.08);
 }
+
+/* ===== Cyan 健康管家：浅绿色主题 ===== */
+/* 主色：DeepSeek 蓝 + 通用蓝 → 清爽绿 */
+body, body[data-ds-dark-theme] {
+  --dsw-static-deepseek-50: rgb(240, 253, 244);
+  --dsw-static-deepseek-100: rgb(220, 252, 231);
+  --dsw-static-deepseek-200: rgb(187, 247, 208);
+  --dsw-static-deepseek-300: rgb(134, 239, 172);
+  --dsw-static-deepseek-400: rgb(74, 222, 128);
+  --dsw-static-deepseek-450: rgb(34, 197, 94);
+  --dsw-static-deepseek-500: rgb(22, 163, 74);
+  --dsw-static-deepseek-600: rgb(21, 128, 61);
+  --dsw-static-deepseek-800: rgb(22, 101, 52);
+  --dsw-static-deepseek-900: rgb(20, 83, 45);
+  --dsw-static-blue-50: rgb(240, 253, 244);
+  --dsw-static-blue-75: rgb(229, 250, 236);
+  --dsw-static-blue-100: rgb(220, 252, 231);
+  --dsw-static-blue-300: rgb(134, 239, 172);
+  --dsw-static-blue-400: rgb(74, 222, 128);
+  --dsw-static-blue-450: rgb(34, 197, 94);
+  --dsw-static-blue-500: rgb(22, 163, 74);
+  --dsw-static-blue-600: rgb(21, 128, 61);
+  --dsw-static-blue-800: rgb(22, 101, 52);
+  --dsw-static-blue-900: rgb(20, 83, 45);
+  --dsw-static-blue-950: rgb(15, 58, 32);
+  --dsw-alias-brand-primary-new-colorprimary-new-color: rgb(22, 163, 74);
+  --dsw-alias-trajectory-accent: rgb(34, 197, 94);
+}
+
+/* 浅色主题：浅绿色背景 tint */
+body:not([data-ds-dark-theme]) {
+  --dsw-alias-bg-base: rgb(246, 250, 247);
+  --dsw-alias-bg-layer-1: rgb(248, 252, 249);
+  --dsw-alias-bg-layer-2: rgb(244, 250, 246);
+  --dsw-specific-sidebar-fill: rgb(238, 247, 241);
+  --dsw-alias-card-fill: rgb(250, 253, 251);
+}

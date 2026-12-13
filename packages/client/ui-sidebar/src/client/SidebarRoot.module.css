@@ -327,6 +327,14 @@
   letter-spacing: 0.04em;
 }
 
+.cyanMark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgb(74, 222, 128), rgb(22, 163, 74));
+}
+
 .fallbackBrandName {
   font-size: 17px;
   letter-spacing: 0px;
