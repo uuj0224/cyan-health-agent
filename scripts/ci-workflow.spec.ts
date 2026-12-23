@@ -2304,7 +2304,7 @@ describe('Weighted approval machine workflow', () => {
     expect(steps.find(step => step.id === 'review')).toMatchObject({
       name: 'Evaluate review coverage',
       if: "steps.target.outputs.found == 'true' && steps.target.outputs.draft == 'false'",
-      uses: 'deepseek-harness/deepseek-harness-check@master',
+      uses: 'deepseek-ai/deepseek-harness-check@master',
       env: { CHECK_MODE: 'report', MERGE_POLICY_LANGUAGE: 'en' },
       with: {
         check: 'review',
@@ -2370,7 +2370,7 @@ describe('Weighted approval credentials', () => {
 })
 
 describe('Plugin compatibility workflows', () => {
-  const CHECK_ACTION = 'deepseek-harness/deepseek-harness-check/plugin-compat@master'
+  const CHECK_ACTION = 'deepseek-ai/deepseek-harness-check/plugin-compat@master'
   const NODE_VERSION = '${{ env.PRIMARY_NODE_VERSION }}'
   const ANALYZED_RUN = "github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && !contains(fromJSON('[\"skipped\", \"cancelled\", \"action_required\"]'), github.event.workflow_run.conclusion)"
 
@@ -2791,7 +2791,7 @@ describe('Policy workflows', () => {
     expect(events).not.toHaveProperty('pull_request')
     expect(events).toHaveProperty('pull_request_target')
     for (const job of jobs) {
-      const check = stepsOf(workflowJob(workflow, job)).find(step => typeof step.uses === 'string' && step.uses.startsWith('deepseek-harness/deepseek-harness-check@'))
+      const check = stepsOf(workflowJob(workflow, job)).find(step => typeof step.uses === 'string' && step.uses.startsWith('deepseek-ai/deepseek-harness-check@'))
       if (check === undefined || !isRecord(check.env)) throw new TypeError(`${file} ${job} must run the check action with env`)
       expect(String(check.env.CHECK_MODE)).toContain('vars.MERGE_POLICY_')
     }
@@ -2844,9 +2844,9 @@ describe('Policy workflows', () => {
     expect(job.permissions).toBeUndefined()
     const steps = stepsOf(job)
     expect(steps.some(step => typeof step.uses === 'string' && step.uses.startsWith('actions/create-github-app-token@'))).toBe(false)
-    const check = stepsOf(job).find(step => typeof step.uses === 'string' && step.uses.startsWith('deepseek-harness/deepseek-harness-check@'))
+    const check = stepsOf(job).find(step => typeof step.uses === 'string' && step.uses.startsWith('deepseek-ai/deepseek-harness-check@'))
     if (check === undefined || !isRecord(check.env) || !isRecord(check.with)) throw new TypeError('the job must run the check action with env and inputs')
-    expect(check.uses).toBe('deepseek-harness/deepseek-harness-check@master')
+    expect(check.uses).toBe('deepseek-ai/deepseek-harness-check@master')
     expect(check.env).toEqual({ CHECK_MODE: '${{ vars.MERGE_POLICY_HEAD_DIFF }}' })
     expect(check.with).toMatchObject({
       check: 'head-diff',
